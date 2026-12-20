@@ -1,0 +1,56 @@
+/* FILE: frontend/src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  @apply bg-ink-950 text-sand-100 font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, rgba(217, 119, 87, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(120, 140, 255, 0.06), transparent 60%);
+}
+::selection { background: rgba(217, 119, 87, 0.35); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #3d3a33; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #57534a; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .glass { @apply bg-white/[0.035] backdrop-blur-xl border border-white/[0.07] shadow-glass; }
+  .glass-strong { @apply bg-ink-850/85 backdrop-blur-2xl border border-white/[0.08] shadow-glass; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-clay-500 text-white hover:bg-clay-600; }
+  .btn-ghost { @apply btn text-sand-300 hover:bg-white/[0.06] hover:text-sand-100; }
+  .btn-outline { @apply btn border border-white/10 text-sand-200 hover:bg-white/[0.06]; }
+  .btn-danger { @apply btn text-red-300 hover:bg-red-500/10; }
+  .input { @apply w-full rounded-lg border border-white/10 bg-ink-900/70 px-3 py-2 text-sm text-sand-100 placeholder:text-sand-500 outline-none focus:border-clay-500/60 focus:ring-2 focus:ring-clay-500/20; }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-sand-400; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium; }
+  .icon-btn { @apply inline-flex h-7 w-7 items-center justify-center rounded-md text-sand-400 transition-colors hover:bg-white/[0.07] hover:text-sand-100 disabled:opacity-30; }
+}
+
+/* Markdown içerik */
+.prose-chat { @apply text-[15px] leading-7 text-sand-100; }
+.prose-chat p { @apply my-2.5; }
+.prose-chat h1 { @apply mt-5 mb-2 text-xl font-semibold; }
+.prose-chat h2 { @apply mt-5 mb-2 text-lg font-semibold; }
+.prose-chat h3 { @apply mt-4 mb-1.5 text-base font-semibold; }
+.prose-chat ul { @apply my-2 list-disc pl-6; }
+.prose-chat ol { @apply my-2 list-decimal pl-6; }
+.prose-chat li { @apply my-1; }
+.prose-chat a { @apply text-clay-300 underline underline-offset-2; }
+.prose-chat blockquote { @apply my-3 border-l-2 border-clay-500/50 pl-4 text-sand-300; }
+.prose-chat table { @apply my-3 w-full border-collapse text-sm; }
+.prose-chat th, .prose-chat td { @apply border border-white/10 px-3 py-1.5 text-left; }
+.prose-chat th { @apply bg-white/[0.04]; }
+.prose-chat :not(pre) > code { @apply rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[13px] text-clay-300; }
+.prose-chat hr { @apply my-5 border-white/10; }
+.katex { font-size: 1.05em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Mobil arayüz: daha büyük dokunma hedefleri */
+.mobile-ui .icon-btn { @apply h-10 w-10; }
+.mobile-ui .btn { @apply py-2.5; }
+.mobile-ui .input { @apply py-2.5 text-base; }

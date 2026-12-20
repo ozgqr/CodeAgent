@@ -1,0 +1,24 @@
+# FILE: backend/requirements.txt
+# Requires Python 3.11+. Install: pip install -r backend/requirements.txt
+# backend/check_deps.py verifies and installs these automatically on every start.
+fastapi>=0.111
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0.30
+aiosqlite>=0.19
+pydantic>=2.7
+httpx>=0.27
+python-multipart>=0.0.9
+python-dotenv>=1.0
+python-docx>=1.1
+pytesseract>=0.3.10
+pillow>=10.3
+chromadb>=0.5.5
+# Upload / parsing
+openpyxl>=3.1
+PyYAML>=6.0
+pypdf>=4.0
+# PyMuPDF is intentionally NOT listed: it is AGPL-3.0 licensed. PDFs are read with pypdf (BSD).
+# Optional, for slightly better PDF text extraction: pip install PyMuPDF  (then AGPL terms apply to that package)
+# Secret store (OS credential manager / encrypted file); optional at runtime
+keyring>=25.0
+cryptography>=42.0

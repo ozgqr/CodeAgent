@@ -1,0 +1,34 @@
+# Python
+.venv/
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+*.tsbuildinfo
+
+# Local data and secrets (never commit)
+.env
+backend/.env
+backend/data/
+workspace/
+*.db
+*.sqlite*
+*.db.bak
+secrets.enc
+secrets.masked.json
+*.pem
+*.key
+frontend/node_modules/.deps-stamp
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
